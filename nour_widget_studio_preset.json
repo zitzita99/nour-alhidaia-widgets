@@ -1,0 +1,33 @@
+{
+  "app": "nour_alhidaia",
+  "androidPackage": "com.example.nour_alhidaia",
+  "preset": "dynamic_sky_v2",
+  "config": {
+    "themeId": "dynamic_sky",
+    "bgTint": "#101A3A",
+    "glassOpacity": 0.62,
+    "cornerRadius": 26,
+    "ayahFontSize": 19,
+    "fontStyle": "amiri",
+    "showAyah": true,
+    "showDhikr": true,
+    "showHijri": true,
+    "showLastRead": true,
+    "showQuickButtons": true,
+    "timeFormat": "24h",
+    "showClockDate": true,
+    "showClockHijri": true,
+    "showClockNextPrayer": true,
+    "clockStyle": "liquid_stretched",
+    "clockGlassLevel": 0.24,
+    "clockStretch": 1.9,
+    "clockWeight": 2,
+    "clockCardless": true,
+    "showPattern": true,
+    "digitsStyle": "western",
+    "monthStyle": "mashriq",
+    "hijriAdjust": 0,
+    "hijriAfterMaghrib": false,
+    "autoContent": true
+  }
+}

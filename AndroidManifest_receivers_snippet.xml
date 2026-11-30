@@ -1,0 +1,132 @@
+<!--
+  ============================================================
+  (1) صلاحيات: ضعها داخل <manifest> وقبل <application>
+  ============================================================
+-->
+<!-- إعادة جدولة التحديث الذاتي بعد إعادة تشغيل الجهاز -->
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+<!--
+  اختياري: لتبديل «الصلاة القادمة» في اللحظة الأولى من الأذان بدقة.
+  احذف السطر التالي إن لم ترده؛ بدونه يعمل التحديث بمنبّه غير دقيق (قد يتأخر دقائق عند توفير الطاقة).
+  سياسة Google Play تحصر هذه الصلاحية في تطبيقات معينة، فراجعها قبل النشر.
+-->
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+<!--
+  ============================================================
+  (2) داخل <activity android:name=".MainActivity"> أضف:
+  ============================================================
+-->
+<!--
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="nouralhidaia" />
+</intent-filter>
+<intent-filter>
+    <action android:name="es.antonborri.home_widget.action.LAUNCH" />
+    <data android:scheme="nouralhidaia" />
+</intent-filter>
+-->
+
+<!--
+  ============================================================
+  (3) داخل <application> ألصق المستقبِلات التالية (6 ودجيتات + مستقبِل التحديث الذاتي)
+  ============================================================
+-->
+
+<!-- 1. الآية والذكر اليومي -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourDailyAyahDhikrWidgetProvider"
+    android:exported="true"
+    android:label="@string/nour_widget_name_daily_ayah">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/nour_daily_ayah_dhikr_info" />
+</receiver>
+
+<!-- 2. الساعة الطولية الزجاجية -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourTallGlassClockWidgetProvider"
+    android:exported="true"
+    android:label="@string/nour_widget_name_tall_clock">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/nour_tall_glass_clock_info" />
+</receiver>
+
+<!-- 3. مواقيت الصلاة + عدّ تنازلي حي -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourPrayerTimesWidgetProvider"
+    android:exported="true"
+    android:label="@string/nour_widget_name_prayers">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/nour_prayer_times_info" />
+</receiver>
+
+<!-- 4. حلقة الصلاة (جديد، 2×2) -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourPrayerRingWidgetProvider"
+    android:exported="true"
+    android:label="@string/nour_widget_name_prayer_ring">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/nour_prayer_ring_info" />
+</receiver>
+
+<!-- 5. متابعة المصحف والورد اليومي -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourQuranResumeWidgetProvider"
+    android:exported="true"
+    android:label="@string/nour_widget_name_quran_resume">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/nour_quran_resume_info" />
+</receiver>
+
+<!-- 6. المسبحة السريعة (+1 مباشر من الشاشة الرئيسية) -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourTasbihQuickWidgetProvider"
+    android:exported="true"
+    android:label="@string/nour_widget_name_tasbih">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="com.example.nour_alhidaia.ACTION_TASBIH_INCREMENT" />
+        <action android:name="com.example.nour_alhidaia.ACTION_TASBIH_RESET" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/nour_tasbih_quick_info" />
+</receiver>
+
+<!-- 7. مستقبِل التحديث الذاتي: المنبّه + الإقلاع + تغيير الوقت/المنطقة/التاريخ + تحديث التطبيق -->
+<receiver
+    android:name="com.example.nour_alhidaia.widgets.NourWidgetTickReceiver"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="com.example.nour_alhidaia.ACTION_WIDGETS_REFRESH" />
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.intent.action.DATE_CHANGED" />
+    </intent-filter>
+</receiver>

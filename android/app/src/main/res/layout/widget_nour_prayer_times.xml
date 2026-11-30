@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/widget_glass_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_nour_glass_fallback" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- ترويسة الصلاة القادمة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_next_prayer_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/nour_widget_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="الصلاة القادمة: العصر (03:18 م)" />
+
+                <TextView
+                    android:id="@+id/tv_prayer_location"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="11sp"
+                    tools:text="مكة المكرمة" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_nour_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp">
+
+                <TextView
+                    android:id="@+id/tv_remaining_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:text="@string/nour_label_remaining"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="10sp" />
+
+                <!-- عدّ تنازلي حي يتحرك كل ثانية بدون أي تحديث -->
+                <Chronometer
+                    android:id="@+id/chr_next_prayer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/nour_widget_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- احتياطي عند غياب جدول المواقيت -->
+                <TextView
+                    android:id="@+id/tv_next_prayer_remaining"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/nour_widget_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:text="متبقي 01:24" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress_prayer"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:max="1000"
+            android:progress="400"
+            android:progressDrawable="@drawable/bg_nour_progress" />
+
+        <!-- جدول المواقيت الخمسة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_nour_subpanel"
+            android:orientation="horizontal"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_label_fajr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nour_prayer_fajr"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="10sp" />
+                <TextView
+                    android:id="@+id/tv_time_fajr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="05:12" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_label_dhuhr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nour_prayer_dhuhr"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="10sp" />
+                <TextView
+                    android:id="@+id/tv_time_dhuhr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="12:14" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_label_asr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nour_prayer_asr"
+                    android:textColor="@color/nour_widget_accent"
+                    android:textSize="10sp" />
+                <TextView
+                    android:id="@+id/tv_time_asr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="15:18" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_label_maghrib"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nour_prayer_maghrib"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="10sp" />
+                <TextView
+                    android:id="@+id/tv_time_maghrib"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="17:39" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_label_isha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nour_prayer_isha"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="10sp" />
+                <TextView
+                    android:id="@+id/tv_time_isha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="19:09" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- أزرار المواقيت والقبلة -->
+        <LinearLayout
+            android:id="@+id/prayer_actions_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_open_prayers"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_nour_chip"
+                android:gravity="center"
+                android:text="@string/nour_btn_prayers"
+                android:textColor="@color/nour_widget_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_open_qibla"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_nour_chip"
+                android:gravity="center"
+                android:text="@string/nour_btn_qibla"
+                android:textColor="@color/nour_widget_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

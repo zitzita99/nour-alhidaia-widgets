@@ -1,0 +1,17 @@
+# ضع هذه الأجزاء داخل pubspec.yaml الخاص بمشروعك (لا تستبدل الملف كله)
+
+dependencies:
+  home_widget: ^0.7.0
+  shared_preferences: ^2.3.2
+
+flutter:
+  fonts:
+    # خطوط المعاينة داخل التطبيق (نفس خطوط الودجت الأصلي) — ترخيص OFL، انظر licenses/Amiri-OFL.txt
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/AmiriQuran.ttf
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700

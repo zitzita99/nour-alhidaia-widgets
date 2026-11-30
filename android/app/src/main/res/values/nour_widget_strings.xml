@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nour_app_title">نور الهداية</string>
+
+    <!-- أسماء وأوصاف الودجيتات الخمسة -->
+    <string name="nour_widget_name_daily_ayah">نور الهداية · الآية والذكر اليومي</string>
+    <string name="nour_widget_desc_daily_ayah">يعرض الآية اليومية والذكر والتاريخ الهجري ومؤشر آخر قراءة بتصميم زجاجي.</string>
+
+    <string name="nour_widget_name_tall_clock">نور الهداية · الساعة الطولية</string>
+    <string name="nour_widget_desc_tall_clock">ساعة طولية زجاجية أنيقة مع التاريخ الهجري والميلادي والصلاة القادمة.</string>
+
+    <string name="nour_widget_name_prayers">نور الهداية · مواقيت الصلاة</string>
+    <string name="nour_widget_desc_prayers">يعرض الصلاة القادمة والعد التنازلي ومواقيت اليوم الخمسة.</string>
+
+    <string name="nour_widget_name_quran_resume">نور الهداية · متابعة المصحف</string>
+    <string name="nour_widget_desc_quran_resume">عودة سريعة لآخر موضع قراءة مع نسبة إتمام الورد اليومي.</string>
+
+    <string name="nour_widget_name_tasbih">نور الهداية · المسبحة السريعة</string>
+    <string name="nour_widget_desc_tasbih">عداد تسبيح تفاعلي من الشاشة الرئيسية مع أزرار الأذكار.</string>
+
+    <string name="nour_widget_name_prayer_ring">نور الهداية · حلقة الصلاة</string>
+    <string name="nour_widget_desc_prayer_ring">حلقة تقدم نحو الصلاة القادمة مع عدّ تنازلي حي وسماء تتغير بحسب الوقت.</string>
+    <string name="nour_label_remaining">متبقي</string>
+
+    <string name="nour_widget_name_prayer_ring">نور الهداية · حلقة الصلاة</string>
+    <string name="nour_widget_desc_prayer_ring">حلقة مرسومة تُظهر التقدم نحو الصلاة القادمة مع عدّ تنازلي حي.</string>
+    <string name="nour_label_remaining">متبقي</string>
+
+    <!-- تسميات الأزرار والمواقيت -->
+    <string name="nour_btn_continue_reading">متابعة القراءة</string>
+    <string name="nour_btn_adhkar">الأذكار</string>
+    <string name="nour_btn_prayers">المواقيت</string>
+    <string name="nour_btn_qibla">القبلة</string>
+    <string name="nour_btn_resume_now">اقرأ الآن</string>
+    <string name="nour_btn_tasbih_plus">سبّح +1</string>
+    <string name="nour_btn_tasbih_reset">تصفير</string>
+    <string name="nour_btn_open_tasbih">المسبحة</string>
+
+    <string name="nour_kicker_quran_resume">متابعة المصحف</string>
+    <string name="nour_kicker_tasbih">المسبحة السريعة</string>
+
+    <string name="nour_prayer_fajr">الفجر</string>
+    <string name="nour_prayer_dhuhr">الظهر</string>
+    <string name="nour_prayer_asr">العصر</string>
+    <string name="nour_prayer_maghrib">المغرب</string>
+    <string name="nour_prayer_isha">العشاء</string>
+</resources>

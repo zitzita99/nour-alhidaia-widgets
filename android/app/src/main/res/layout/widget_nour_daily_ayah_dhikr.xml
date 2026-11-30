@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/widget_glass_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_nour_glass_fallback" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- الشريط العلوي: التاريخ الهجري واسم السورة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_hijri_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/nour_widget_text_secondary"
+                android:textSize="11sp"
+                tools:text="١٩ جمادى الآخرة ١٤٤٨ هـ" />
+
+            <TextView
+                android:id="@+id/tv_surah_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_nour_chip"
+                android:paddingStart="8dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="3dp"
+                android:textColor="@color/nour_widget_accent"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="سورة النور · آية 35" />
+        </LinearLayout>
+
+        <!-- قسم الآية اليومية -->
+        <LinearLayout
+            android:id="@+id/ayah_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_ayah_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/nour_amiri_quran"
+                android:gravity="center_horizontal"
+                android:lineSpacingMultiplier="1.3"
+                android:maxLines="3"
+                android:shadowColor="#44000000"
+                android:shadowDy="1"
+                android:shadowRadius="3"
+                android:textColor="@color/nour_widget_text_primary"
+                android:textSize="17sp"
+                tools:text="﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ۚ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ﴾" />
+        </LinearLayout>
+
+        <!-- فاصل زخرفي مرسوم بالكانفاس (خطان + نجمة ثمانية) -->
+        <ImageView
+            android:id="@+id/iv_ornament"
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:layout_marginTop="6dp"
+            android:contentDescription="@null"
+            android:scaleType="fitXY" />
+
+        <!-- قسم الذكر اليومي -->
+        <LinearLayout
+            android:id="@+id/dhikr_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_nour_subpanel"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="7dp">
+
+            <TextView
+                android:id="@+id/tv_dhikr_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/nour_widget_accent"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                tools:text="أذكار الصباح" />
+
+            <TextView
+                android:id="@+id/tv_dhikr_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/nour_amiri_regular"
+                android:maxLines="2"
+                android:textColor="@color/nour_widget_text_secondary"
+                android:textSize="13sp"
+                tools:text="أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_last_read"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/nour_widget_text_secondary"
+            android:textSize="11sp"
+            tools:text="آخر قراءة: سورة الكهف · آية ٤٦" />
+
+        <!-- أزرار الوصول السريع -->
+        <LinearLayout
+            android:id="@+id/quick_actions_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_continue_reading"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_nour_chip"
+                android:gravity="center"
+                android:text="@string/nour_btn_continue_reading"
+                android:textColor="@color/nour_widget_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_open_adhkar"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_nour_chip"
+                android:gravity="center"
+                android:text="@string/nour_btn_adhkar"
+                android:textColor="@color/nour_widget_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

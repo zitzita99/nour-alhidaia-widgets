@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/widget_glass_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_nour_glass_fallback" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_quran_kicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nour_kicker_quran_resume"
+                    android:textColor="@color/nour_widget_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_surah_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/nour_amiri_quran"
+                    android:shadowColor="#44000000"
+                    android:shadowDy="1"
+                    android:shadowRadius="3"
+                    android:textColor="@color/nour_widget_text_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold"
+                    tools:text="سورة الكهف" />
+
+                <TextView
+                    android:id="@+id/tv_quran_position_meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/nour_widget_text_secondary"
+                    android:textSize="12sp"
+                    tools:text="آية 46 · صفحة 299 · الجزء 15" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_resume_quran"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_nour_chip"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/nour_btn_resume_now"
+                android:textColor="@color/nour_widget_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_wird_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/nour_widget_text_secondary"
+                android:textSize="11sp"
+                tools:text="الورد اليومي · 14 / 20 صفحة" />
+
+            <TextView
+                android:id="@+id/tv_wird_percent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/nour_widget_accent"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="68%" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress_wird"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="6dp"
+            android:max="100"
+            android:progress="68"
+            android:progressDrawable="@drawable/bg_nour_progress" />
+    </LinearLayout>
+</FrameLayout>
